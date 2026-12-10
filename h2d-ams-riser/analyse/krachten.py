@@ -6,11 +6,12 @@ xL, xR = -218.0, 542.0
 slots = [(-215.0, 159.0), (165.0, 539.0)]      # AMS-vakken
 sup = [15.0, 477.0]                             # middens sleden
 ams_kg = 2.5 + 4*1.25                           # AMS + 4 volle 1 kg-spoelen (incl. lege spoel)
-# Gewichten uit Bambu Studio (ASA, 5 wanden, 5/5 lagen, 25 % gyroid), zie README
-SLICER_G = {"rail_front_1": 128.87, "rail_front_2": 114.33, "rail_front_3": 114.25,
-            "rail_rear_1": 128.87, "rail_rear_2": 114.33, "rail_rear_3": 114.26,
-            "sled_left": 147.43, "sled_right": 146.09, "tie_left": 43.63, "tie_right": 43.63}
-HARDWARE_KG = 0.10                              # M5-bouten, moeren, inserts (schatting)
+# Gewichten uit Bambu Studio (PETG Basic, 3 wanden, 4/4 lagen, 15 % gyroid), zie README
+SLICER_G = {"rail_front_1": 82.04, "rail_front_2": 72.54, "rail_front_3": 69.18,
+            "rail_rear_1": 82.04, "rail_rear_2": 72.54, "rail_rear_3": 69.18,
+            "sled_left": 92.79, "sled_right": 93.33, "tie_left": 46.07, "tie_right": 46.08,
+            "braces": 64.22, "pins": 4.29}
+HARDWARE_KG = 0.0                               # volledig geprint: geen bouten of inserts
 rail_self = (SLICER_G["rail_front_1"] + SLICER_G["rail_front_2"] + SLICER_G["rail_front_3"])/1000  # kg per rail
 riser_kg = sum(SLICER_G.values())/1000 + HARDWARE_KG
 x = np.linspace(xL, xR, 3041)
@@ -36,9 +37,10 @@ def ams_loads(slot, kg, mode):
 def self_w():
     xs = np.linspace(xL, xR, 40); return [(xi, rail_self*g/40) for xi in xs]
 
-E = {"PETG 20°C": 2000, "PETG 60°C": 900, "ASA 60°C": 1500}
-b_, h_ = 40.0, 30.0
-I_full = b_*h_**3/12; I_slot = I_full - b_*12**3/12; I_lap = (b_/2)*h_**3/12
+E = {"PETG 20°C": 2000, "PETG 60°C": 900}
+b_, h_ = 32.0, 26.0                             # rail (y × z)
+I_full = b_*h_**3/12; I_slot = I_full - b_*12**3/12
+DT_NECK = 12.0*h_                               # zwaluwstaart: doorsnede van de hals (mm²)
 c = h_/2
 
 cases = {
@@ -70,12 +72,11 @@ for name, Ev in E.items():
     w = w + cst[0]*x + cst[1]
     print(f"  {name:10s}: links {w[0]:+.2f} mm, rechts {w[-1]:+.2f} mm, midden max {w[(x>sup[0])&(x<sup[1])].min():+.2f}/{w[(x>sup[0])&(x<sup[1])].max():+.2f} mm")
 
-print("\nMoment in de lassen (hoofdgeval) en boutkracht:")
-for j in [60, 300, -100, 250, 380]:
+print("\nMoment in de zwaluwstaartlassen (hoofdgeval):")
+for j in [60, 300]:
     Mj = abs(M[np.argmin(abs(x - j))])
-    for spacing in [20, 40]:
-        pass
-    print(f"  las @x={j:4d}: M={Mj/1000:5.2f} N·m  -> boutpaar s=20 mm: {Mj/20:5.0f} N/bout,  s=40 mm: {Mj/40:5.0f} N/bout,  σ halve sectie {Mj*c/I_lap:4.2f} MPa")
+    T = Mj/(h_/2)                                # trek in de zwaluwstaart, druk op de schouder
+    print(f"  las @x={j:4d}: M={Mj/1000:5.2f} N·m  -> trek zwaluwstaart ≈ {T:4.0f} N, σ hals {T/DT_NECK:4.2f} MPa")
 
 # nulpunt moment tussen steunen
 mid = (x > sup[0]) & (x < sup[1])
@@ -87,10 +88,10 @@ print(f"\nMomentnulpunten tussen steunen: {zc.round(0)}")
 riser = [((xL + xR)/2, 2*rail_self),                                   # 2 rails
          (sup[0], SLICER_G["sled_left"]/1000), (sup[1], SLICER_G["sled_right"]/1000),
          (xL + 10, SLICER_G["tie_left"]/1000), (xR - 10, SLICER_G["tie_right"]/1000),
-         ((xL + xR)/2, HARDWARE_KG)]
+         (-80.0, SLICER_G["braces"]/1000), (160.0, SLICER_G["pins"]/1000)]
 amsL, amsR = ((slots[0][0] + slots[0][1])/2, ams_kg), ((slots[1][0] + slots[1][1])/2, ams_kg)
 tip_edge = 0.0                                   # buitenkant linkse slede = linkerzijkant printer
-print(f"\nRiser volgens slicer: {riser_kg:.2f} kg (incl. {HARDWARE_KG:.2f} kg bouten/inserts), rail {rail_self*1000:.0f} g/stuk")
+print(f"\nRiser volgens slicer: {riser_kg:.2f} kg PETG, rail {rail_self*1000:.0f} g/stuk")
 print("Kantelen rond de linkerrand van de printer (x = 0):")
 for name, sel in [("beide", [amsL, amsR]), ("alleen links", [amsL]), ("alleen rechts", [amsR])]:
     ms = riser + sel
@@ -101,13 +102,23 @@ for name, sel in [("beide", [amsL, amsR]), ("alleen links", [amsL]), ("alleen re
     print(f"  {name:14s}: x_cg = {xc:6.0f} mm  -> {'STABIEL' if xc > tip_edge + 30 else 'OP DE KANTELRAND' if xc > tip_edge else 'KANTELT'}"
           + (f", kantelt bij {Fkip:5.0f} N (≈{Fkip/g:4.1f} kg) duw op x={xL:.0f}" if Mst > 0 else ""))
 
-# extra houvast van Dual Lock onder de rechtse slede (3 strips 25×40 mm)
-DL_AREA = 3*25*40                                  # mm²
-for sigma in [0.05, 0.10]:                          # N/mm² — voorzichtige aannames, niet gemeten
-    Fdl = DL_AREA*sigma
-    ms = riser + [amsL, amsR]
-    Mst = sum(k*g*xx for xx, k in ms) + Fdl*sup[1]
-    print(f"  + Dual Lock rechts ({sigma:.2f} N/mm² -> {Fdl:.0f} N): kantelt pas bij {Mst/(-xL):5.0f} N (≈{Mst/(-xL)/g:4.1f} kg) op x={xL:.0f}")
+# klem: schoorvoet links (laag) + rok rechts (hoog) houden de printer in de breedte vast.
+# Pas als de duw groter is dan het herstellend moment, komt er klemkracht N op.
+Z_LEFT, Z_RIGHT = -34.0, -6.0                     # midden van de TPU-pads (mm onder de bovenkant)
+lever = Z_RIGHT - Z_LEFT
+ms = riser + [amsL, amsR]
+Mst = sum(k*g*xx for xx, k in ms)
+L_strut = np.hypot(130, 58); cosa = 130/L_strut
+I_strut = 14*12**3/12                             # zwakste richting (uit het vlak)
+print(f"Klem (2 AMS vol): hefboom {lever:.0f} mm; per schoor de helft van N")
+for P in [100, 150, 200, 300]:
+    N = max(0.0, (P*(-xL) - Mst)/lever)
+    C = N/2/cosa                                   # drukkracht in één schuine stijl
+    print(f"  duw {P:3d} N (≈{P/g:4.1f} kg) op x={xL:.0f}: klemkracht {N:5.0f} N, stijl {C:5.0f} N")
+for name, Ev in E.items():
+    Pcr = np.pi**2*Ev*I_strut/L_strut**2
+    Pmax = (Mst + 2*Pcr/2*cosa*lever)/(-xL)        # met veiligheidsfactor 2 op knik
+    print(f"  knik schuine stijl {name}: {Pcr:5.0f} N -> veilig tot ≈{Pmax:4.0f} N (≈{Pmax/g:4.1f} kg) duw")
 
 # wrijving / verschuiven
 N = 2*ams_kg*g + riser_kg*g

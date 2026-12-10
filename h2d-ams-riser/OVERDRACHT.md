@@ -1,6 +1,6 @@
 # Overdracht: H2D dubbele AMS 2 Pro riser
 
-> **Status 10-12-2026:** stappen 1–5 afgewerkt (MakerWorld nagekeken, Dual Lock rechts, STL's opnieuw, geslicet, berekening bijgewerkt). Zie README. Open: de modellen zelf downloaden en nameten (vraagt inloggen op MakerWorld) en de riser echt printen en passen.
+> **Status 10-12-2026:** afgewerkt en daarna omgebouwd naar **volledig geprint** (op vraag van Joren): zwaluwstaart + pen tussen raildelen, klik-vast in sleden/dwarsliggers, schoor links als klem tegen kantelen, PETG + TPU 95A (Joren heeft geen ASA). Ca. 0,79 kg PETG, ca. 25 u. Zie README. Open: proefprint van één slede + rail_front_3, en waar het zijraam links begint nameten (`window_top`).
 
 **Voor:** een Claude-sessie die op de Mac draait, met Chrome en Bambu Studio
 **Repo:** `jorenengels/jorenengels`, branch `claude/epic-ramanujan-2q3quv`, map `h2d-ams-riser/`

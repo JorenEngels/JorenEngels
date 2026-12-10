@@ -11,8 +11,9 @@ Alles wat te breed is, schuift naar links.
 | Uitsteek rechts (incl. borglipje) | **50 mm** |
 | Uitsteek links | 218 mm |
 | Totale breedte | 760 mm (printer 492 mm) |
-| Extra hoogte tussen printer en AMS | 55 mm (25 mm lucht boven de glasplaat) |
-| Totale hoogte, deksels dicht | ca. 907 mm (+ hoogte van de tafel) |
+| Extra hoogte tussen printer en AMS | 51 mm (25 mm lucht boven de glasplaat) |
+| Totale hoogte, deksels dicht | ca. 903 mm (+ hoogte van de tafel) |
+| Materiaal | **Volledig geprint**: ca. 0,79 kg PETG + 19 g TPU 95A. Geen bouten, inserts of kleefband. |
 | AMS-voorkant | 25 mm achter de voorkant van de printer, zodat er achteraan ca. 210 mm vrij blijft voor PTFE-buizen en buffers |
 
 ![Vooraanzicht](img/vooraanzicht.png)
@@ -35,10 +36,10 @@ Alles wat te breed is, schuift naar links.
 **Wat ik daaruit heb overgenomen:**
 1. **Asymmetrische overhang, naar links.** Twee AMS'en naast elkaar zijn 744 mm breed, de printer is 492 mm. Er moet dus 252 mm ergens heen. Rechts mag maximaal 50, dus gaat de rest (± 210 mm) naar links. Dat sluit aan bij de bestaande "extensie alleen links"-aanpak.
 2. **Open frame**, net als bij de T-pose: alleen een rail voor en achter, verder niets onder de AMS. Zo blijft de luchtstroom vrij voor het drogen.
-3. **TPU-pads** op de voeten, voor grip en om lak en glas te beschermen.
+3. **TPU-pads** op de voeten, voor grip en om het glas te beschermen (zoals de kurk- en TPU-voetjes bij de T-pose en de Dual Mount).
 4. **Hoeklipjes** in plaats van een volle bak, zoals bij de Amayra-extensie. De achterkant blijft vrij voor de toevoerbuizen.
-5. **Gebouten verbindingen** in plaats van persfit. De linkerkant draagt een uitkragende last, en lijm of klemmen kunnen op 50–65 °C gaan kruipen.
-6. **Materiaal: ASA, ABS of PETG(-CF), geen PLA.**
+5. **Vormgesloten verbindingen** (zwaluwstaart, pen, klik-lipjes) in plaats van lijm of persfit, die bij 50–65 °C kunnen gaan kruipen.
+6. **Materiaal: PETG, geen PLA.**
 
 **Bekeken en afgewezen alternatieven:**
 - **AMS'en 90° gedraaid** (samen maar 560 mm breed). De uitgangen aan de achterkant van de AMS komen dan zijwaarts te zitten. De buizen van de rechter unit lopen dan rechts naar buiten en overschrijden je 5 cm. Het deksel scharniert dan ook aan de buitenkant, en dat is net onder het schuine dak.
@@ -54,16 +55,23 @@ Alles wat te breed is, schuift naar links.
 
 ![Frame zonder AMS](img/frame.png)
 
-- **2 sleden (oranje)** staan op de linker- en rechterbovenrand van de printer, met hun voet van 30 mm op de buitenste strook van de glasplaat, recht boven het zijframe. Een **rok** van 12 mm valt over de zijkant van de printer (ruim boven het zijraam), zodat het geheel niet zijwaarts kan schuiven. Onder de linkse slede zitten 3 TPU-pads, onder de rechtse 3 strips **3M Dual Lock** (25 × 40 mm) tegen optillen.
-- **2 rails (rood), voor en achter.** Elke rail bestaat uit 3 delen (max. 298 mm, past op het H2D-bed). De delen zijn verbonden met een **overlappende las in de breedte**, met 2× M5 per las. Elk deel houdt zo zijn volle hoogte van 30 mm, wat goed is tegen doorbuigen.
-- **2 eind-dwarsliggers (geel)** houden de rails aan beide uiteinden haaks en op afstand.
+Alles is geprint: **geen bouten, inserts, moeren of kleefband**.
+
+- **2 sleden** staan met een voet van 30 mm op de buitenste strook van het glas, recht boven het zijframe. Een **rok** van 12 mm valt over de zijkant (ruim boven het zijraam). Onder elke slede zitten 3 TPU-pads. In de rok rechts zitten 2 TPU-strips tegen de zijkant.
+- **2 rails** (32 × 26 mm), voor en achter, elk in 3 delen (max. 293 mm). De delen zijn verbonden met een **verticale zwaluwstaart**: je laat het volgende deel er van bovenaf in zakken en zet het vast met een **geprinte pen** dwars erdoor.
+- **Klik-vast:** de rails vallen in de inkepingen van de sleden en dwarsliggers. Twee verende lipjes per inkeping haken in een groef in de rail. Losmaken: lipje met een schroevendraaier opzij duwen en de rail optillen.
+- **2 schoren links** schuiven met 2 zwaluwstaarten onder de rails (van voor naar achter). Hun voet drukt met een TPU-pad tegen de linkerzijkant, ca. 55 mm onder de bovenkant (het zijraam begint op ca. 65 mm).
+- **2 eind-dwarsliggers** houden de rails aan beide uiteinden op afstand.
 - **Hoeklipjes van 10 mm** per AMS en een tussenschot van 6 mm houden de units op hun plaats, met 1 mm speling rondom.
 
-**Sterkte (grove berekening).** Een gevulde AMS weegt ca. 7,5 kg. Het linkerdeel dat buiten de printer hangt, geeft ca. 2 N·m buigmoment per rail. Dat is ongeveer 1 MPa spanning in de rail: ruim binnen wat ASA of PETG aankan, ook warm. Het gezamenlijke zwaartepunt van beide AMS'en ligt ca. 165 mm rechts van de linkerrand van de printer, dus stabiel.
+![Schoor links, vooraanzicht](img/schoor.png)
+*Schoor links: twee zwaluwstaarten onder de rail, voet met TPU-pad tegen de zijkant.*
 
-### ⚠️ Belangrijk zolang er maar één AMS is
+**Waarom de schoor het kantelen tegenhoudt.** De lage voet links en de hoge rok rechts klemmen de printer samen in de breedte. Als iemand hard op het linkeruiteinde duwt, zou de riser rond de linkerbovenrand moeten draaien. Dan moet de voet links de zijkant in en de rok rechts ook: dat kan niet. Als bonus draagt de schoor het overhangende deel, zodat de rails minder doorbuigen.
 
-Zet je **eerste AMS in het RECHTER vak.** Een AMS alleen in het linker vak heeft zijn zwaartepunt ca. 25 mm *buiten* de printer, en dan kan het geheel kantelen. Pas als de tweede unit er is, komt die links.
+### Gebruiksregel
+
+Zet je **eerste AMS in het RECHTER vak.** Een AMS alleen links kan zonder de klem niet blijven staan; met de klem houdt hij wel, maar dan rust alles op de schoren.
 
 ---
 
@@ -74,98 +82,77 @@ Controleer deze maten op je eigen printer voor je print. Pas ze zo nodig aan bov
 | Parameter | Standaard | Controleren |
 |---|---|---|
 | `sled_w` | 30 | De voet staat op de rand van het glas, boven het zijframe. Ligt het glas vlak tot aan de rand? |
-| `skirt_h`, `skirt_clr` | 12 / 1 | Zit er een afronding of uitsparing aan de bovenkant van de zijpanelen? |
+| `skirt_clr` | 1 | De TPU-pads steken 1 mm uit en vullen deze speling op. Zit de riser te los of te strak, pas dit aan. |
+| `brace_d`, `window_top` | 55 / 65 | **Meet waar het zijraam links begint.** De schoorvoet moet er minstens 5 mm boven blijven. |
 | `max_right` | 50 | Bevestigd: met open AMS-deksel is er 60 mm, dus 50 is goed. |
-| `right_dual_lock` | true | Dual Lock-pockets (4,5 mm diep) onder de rechtse slede. `false` = TPU-pads. |
 | `ams_y0` | 25 | Hoe ver de AMS van de voorkant staat. |
-| `sled_h` / `notch_d` | 40 / 15 | Ruimte boven het glas. Verhoog `sled_h` als je de glasplaat eruit wilt kunnen schuiven. |
 
 Na elke wijziging geeft OpenSCAD in de console de nieuwe overhang links en rechts en de totale hoogte.
-
-Meet ook de **hoogte onder het schuine dak boven de rechter AMS**. Het deksel van de AMS 2 Pro scharniert achteraan en klapt omhoog. Volgens gebruikers op het forum is het geheel met open deksel ca. 985–1010 mm hoog, vanaf de onderkant van de printer.
 
 ---
 
 ## 4. Printen
 
-| Onderdeel | Aantal | STL |
-|---|---|---|
-| Rail voor, deel 1/2/3 | 1 + 1 + 1 | `stl/rail_front_*.stl` |
-| Rail achter, deel 1/2/3 | 1 + 1 + 1 | `stl/rail_rear_*.stl` |
-| Slede links / rechts | 1 + 1 | `stl/sled_left.stl`, `stl/sled_right.stl` (liggen al op de zijkant) |
-| Dwarsligger links / rechts | 1 + 1 | `stl/tie_*.stl` |
-| Pad (**TPU**) | 3 | `stl/pad.stl` (alleen linkse slede) |
+**Materiaal:** PETG (bv. Bambu PETG Basic, zwart) en TPU 95A voor de pads. **Geen PLA**: de printkamer en het droogcircuit van de AMS kunnen boven 60 °C gaan.
 
-Alle STL's staan al in printoriëntatie en vragen geen supports.
-- **Materiaal:** ASA, ABS, PETG of PETG-CF. **Geen PLA**: het droogcircuit van de AMS en de warme printkamer kunnen boven 60 °C gaan.
-- 4–5 wanden, 5 boven- en onderlagen, 25–30 % gyroid.
-- Laagdikte 0,2 mm, nozzle 0,4 of 0,6 mm.
+Geslicet in Bambu Studio: H2D, 0,4 mm, 0,20 mm Standard met **3 wanden, 4 boven- en onderlagen, 15 % gyroid**, geen supports, Textured PEI. De projecten staan in `slicer/` (één 3MF per onderdeel, zonder G-code: na openen opnieuw slicen).
 
-### Geslicet in Bambu Studio (H2D, 0,4 mm, Bambu ASA, Textured PEI)
+| Onderdeel | Aantal | Tijd | Gewicht |
+|---|---|---|---|
+| rail_front_1 / rail_rear_1 | 1 + 1 | 2 u 41 per stuk | 82 g per stuk |
+| rail_front_2 / rail_rear_2 | 1 + 1 | 2 u 17 per stuk | 73 g per stuk |
+| rail_front_3 / rail_rear_3 | 1 + 1 | 2 u 16 per stuk | 69 g per stuk |
+| sled_left / sled_right | 1 + 1 | 2 u 38 / 2 u 40 | 93 g / 93 g |
+| tie_left / tie_right | 1 + 1 | 1 u 19 per stuk | 46 g per stuk |
+| brace (schoor) | 2 | 2 u 03 samen | 64 g samen |
+| pin (pen) | 4 | 14 min samen | 4 g samen |
+| **Totaal PETG** | | **ca. 25 u** | **ca. 0,79 kg** |
+| pads_set, TPU 95A (8 pads + 2 strips) | 1 plaat | 36 min | 19 g |
 
-Instellingen: 0,20 mm Standard @BBL H2D met 5 wanden, 5 boven- en onderlagen, 25 % gyroid, geen supports. De projecten staan in `slicer/` (één 3MF per onderdeel, zonder G-code: opnieuw slicen na openen).
+- Alle STL's staan in printoriëntatie. Sleden en dwarsliggers liggen op hun zijkant, zodat de klik-lipjes in het laagvlak buigen (sterk).
+- **TPU 95A:** print hem vanaf de externe spoelhouder, niet via de AMS.
+- Print **eerst één slede en rail_front_3** als proef: dan zie je of de klik en de speling goed zijn voor je alles print.
 
-| Onderdeel | Tijd | Gewicht |
-|---|---|---|
-| rail_front_1 / rail_rear_1 | 5 u 31 / 5 u 31 | 129 g / 129 g |
-| rail_front_2 / rail_rear_2 | 4 u 39 / 4 u 39 | 114 g / 114 g |
-| rail_front_3 / rail_rear_3 | 4 u 57 / 4 u 57 | 114 g / 114 g |
-| sled_left / sled_right | 5 u 24 / 5 u 18 | 147 g / 146 g |
-| tie_left / tie_right | 1 u 37 / 1 u 37 | 44 g / 44 g |
-| **Totaal ASA** | **ca. 44 u** | **ca. 1,10 kg** |
-| 3 pads, Bambu TPU 85A | 44 min | 9 g |
+## 5. Montage
 
-Alle onderdelen passen ruim op het bed (grootste: slede 308 × 52 mm).
-
-## 5. Bevestigingsmateriaal
-
-| Wat | Aantal | Waar |
-|---|---|---|
-| M5 heat-set insert (Ø 6,4 × 12) | 8 | 4 in de sleden, 4 in de dwarsliggers |
-| M5 × 35 cilinderkop (DIN 912) | 8 | rail → slede en rail → dwarsligger (verzonken van boven) |
-| M5 × 40 + M5-moer | 8 + 8 | 4 lassen × 2 bouten |
-| 3M Dual Lock (SJ3550/SJ3560), 25 mm breed | 3 × 40 mm (gekoppelde paren) | onder de rechtse slede, tegenstuk op het glas |
-
-## 6. Montage
-
-1. Smelt de inserts in de sleden en de dwarsliggers. Kleef de TPU-pads in de pockets onder de linkse slede en de Dual Lock-strips onder de rechtse. Maak het glas vet- en stofvrij (isopropanol) waar de Dual Lock komt.
-2. Bout de 3 raildelen aan elkaar (moeren in de zeskante uitsparingen) voor de **voorste** en de **achterste** rail.
-3. Zet beide sleden op de printer, met de rokken over de zijkanten.
-4. Leg de rails in de inkepingen en bout ze vast aan de sleden. Bevestig daarna de dwarsliggers aan beide uiteinden.
-5. Zet de AMS'en in de vakken: **eerst rechts**. Leid de PTFE-buizen langs achteren naar de H2D.
+1. Duw de TPU-pads in de pockets: 3 onder elke slede, 1 in elke schoorvoet, en de 2 strips in de rok van de rechtse slede.
+2. Zet beide sleden op de printer, met de rokken over de zijkanten.
+3. Leg rail-deel 1 (voor en achter) in de linkse slede en klik het vast. Laat deel 2 er van bovenaf in zakken (zwaluwstaart), dan deel 3. Steek de pennen erdoor.
+4. Klik de rails in de rechtse slede en in beide dwarsliggers.
+5. Schuif de schoren van voor naar achter onder de rails, tot ze tegen de stop zitten. De voet komt tegen de linkerzijkant.
+6. Zet de AMS'en in de vakken: **eerst rechts**. Leid de PTFE-buizen langs achteren naar de H2D.
 
 ---
 
-## 7. Krachtverdeling (berekening: `analyse/krachten.py`, uitvoer in `analyse/resultaat.txt`)
+## 6. Krachtverdeling (berekening: `analyse/krachten.py`, uitvoer in `analyse/resultaat.txt`)
 
 Uitgangspunten:
 - Gevulde AMS = 2,5 kg + 4 × 1,25 kg = **7,5 kg (74 N)**, verdeeld over 2 rails.
-- Een rail is gerekend als balk op 2 steunpunten: de sleden op x = 15 en x = 477 mm.
-- Rail 40 × 30 mm, gerekend met de verzwakte doorsnede ter hoogte van de langgaten.
+- Een rail is gerekend als balk op 2 steunpunten (de sleden), **zonder** de hulp van de schoor. Dat is aan de veilige kant.
+- Rail 32 × 26 mm, gerekend met de verzwakte doorsnede ter hoogte van de langgaten.
+- Gewicht van de riser uit de slicer: 0,79 kg.
 
 | Geval (per rail) | Reactie slede links | Reactie slede rechts | Max. moment | Max. spanning |
 |---|---|---|---|---|
-| 2 AMS vol | 52 N | 24 N | 3,9 N·m (boven linker slede) | 0,7 MPa |
-| Alleen rechts | 12 N | 28 N | 1,8 N·m | 0,3 MPa |
-| **Alleen links** | 42 N | **−2,5 N → kantelt** | 3,9 N·m | 0,7 MPa |
-| **2 AMS + 100 N (≈10 kg) duwen op het linkeruiteinde** | 127 N | **−1 N → kantelt** | 15,5 N·m | 2,8 MPa |
+| 2 AMS vol | 52 N | 24 N | 3,9 N·m (boven linker slede) | 1,2 MPa |
+| Alleen rechts | 11 N | 28 N | 1,8 N·m | 0,5 MPa |
+| Alleen links | 42 N | −2,7 N → zou kantelen zonder klem | 3,9 N·m | 1,2 MPa |
+| 2 AMS + 100 N (≈10 kg) duw op het linkeruiteinde | 127 N | −1 N | 15,5 N·m | 4,8 MPa |
 
 **Conclusies:**
-1. **Sterkte is geen probleem.** De hoogste spanning is 2,8 MPa. Gedrukt PETG of ASA haalt ook tussen de lagen nog ≥ 20 MPa, dus de veiligheidsfactor is meer dan 7.
-2. **Doorbuiging linkeruiteinde met 2 volle AMS'en:** 0,6 mm (PETG, 20 °C), 1,4 mm (PETG, 60 °C) en 0,8 mm (ASA, 60 °C). Daarom kies ik **ASA**: dat blijft stijver als het warm wordt van het drogen.
-3. **Lassen:** het moment in las 1 (x = 60) is 2,4 N·m. Dat geeft ±120 N per bout, en het plastic rond het boutgat (stuikdruk) krijgt ±1 MPa. In orde. Las 2 (x = 300) ligt dicht bij een momentnulpunt (x ≈ 350): bijna geen belasting.
-4. **Kantelen is het echte risico, niet breken.**
-   - Met één AMS links ligt het zwaartepunt praktisch op de kantelrand.
-   - Zonder verankering kantelt het met twee AMS'en bij ca. 12 kg duw op het uiterste linkeruiteinde (alleen rechts: ca. 13 kg).
-   - **Daarom zit er Dual Lock onder de rechtse slede (in het model verwerkt).** Met een voorzichtige 0,05–0,10 N/mm² houvast schuift die grens naar ca. 45–80 kg. Die houvast is een aanname, niet gemeten.
-   - Alleen links zal in de praktijk nooit voorkomen; alleen rechts en beide zijn stabiel.
-5. **Belasting op de printer:** links ≈ 104 N en rechts ≈ 49 N (beide rails samen). Over de pads is dat < 0,05 MPa. Verwaarloosbaar voor het bovenframe.
-6. **Verschuiven:** de TPU-pads houden ca. 100 N horizontaal tegen. Zijwaarts houden de rokken het geheel sowieso op zijn plaats.
+1. **Sterkte is geen probleem.** De hoogste spanning is 4,8 MPa. Gedrukt PETG haalt ook tussen de lagen nog ≥ 20 MPa: veiligheidsfactor ruim 4, ook in het uiterste geval.
+2. **Doorbuiging linkeruiteinde**, zonder schoor gerekend: 1,2 mm (20 °C) en 2,7 mm (60 °C). Met de schoor is dat veel minder.
+3. **Zwaluwstaartlassen:** las 1 (x = 60) krijgt 2,4 N·m: ca. 180 N trek in de hals, 0,6 MPa. Las 2 (x = 300) ligt vlak bij een momentnulpunt.
+4. **Kantelen:**
+   - Zonder klem kantelt het met twee AMS'en bij ca. 12 kg duw op het uiterste linkeruiteinde.
+   - Daarboven neemt de klem het over. De schuine stijl van de schoor knikt pas bij ca. 2000 N (20 °C) of 880 N (60 °C). Met veiligheidsfactor 2 houdt het geheel ca. **35 kg** duw (koud) en ca. **22 kg** (warm).
+5. **Belasting op de printer:** links ≈ 104 N en rechts ≈ 48 N (beide rails samen), over de pads verdeeld. Verwaarloosbaar.
+6. **Verschuiven:** de TPU-pads houden ca. 90 N horizontaal tegen. Zijwaarts houden de rokken en de klem het geheel op zijn plaats.
 
 ## Bestanden
 
 - `h2d_dual_ams_riser.scad`: het parametrische bronmodel (OpenSCAD). Zet `part = "assembly"` voor het overzicht.
-- `stl/`: printklare onderdelen.
+- `stl/`: printklare onderdelen (`pads_set.stl` = alle TPU-delen samen).
 - `slicer/`: Bambu Studio-projecten (3MF) per onderdeel.
 - `img/`: renders.
 - `analyse/`: krachtberekening (Python) en resultaten.
