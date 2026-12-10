@@ -13,7 +13,7 @@ Alles wat te breed is, schuift naar links.
 | Totale breedte | 760 mm (printer 492 mm) |
 | Extra hoogte tussen printer en AMS | 51 mm (25 mm lucht boven de glasplaat) |
 | Totale hoogte, deksels dicht | ca. 903 mm (+ hoogte van de tafel) |
-| Materiaal | **Volledig geprint**: ca. 0,79 kg PETG + 19 g TPU 95A. Geen bouten, inserts of kleefband. |
+| Materiaal | **Volledig geprint**: ca. 0,76 kg PETG + 19 g TPU 95A. Geen bouten, inserts of kleefband. |
 | AMS-voorkant | 25 mm achter de voorkant van de printer, zodat er achteraan ca. 210 mm vrij blijft voor PTFE-buizen en buffers |
 
 ![Vooraanzicht](img/vooraanzicht.png)
@@ -95,18 +95,18 @@ Na elke wijziging geeft OpenSCAD in de console de nieuwe overhang links en recht
 
 **Materiaal:** PETG (bv. Bambu PETG Basic, zwart) en TPU 95A voor de pads. **Geen PLA**: de printkamer en het droogcircuit van de AMS kunnen boven 60 °C gaan.
 
-Geslicet in Bambu Studio: H2D, 0,4 mm, 0,20 mm Standard met **3 wanden, 4 boven- en onderlagen, 15 % gyroid**, geen supports, Textured PEI. De projecten staan in `slicer/` (één 3MF per onderdeel, zonder G-code: na openen opnieuw slicen).
+Geslicet in Bambu Studio: H2D, 0,4 mm, 0,20 mm Standard met **4 boven- en onderlagen, 15 % gyroid**; **rails 2 wanden**, de rest 3 wanden (de klik-lipjes van 2,5 mm moeten massief zijn), geen supports, Textured PEI. De projecten staan in `slicer/` (één 3MF per onderdeel, zonder G-code: na openen opnieuw slicen).
 
 | Onderdeel | Aantal | Tijd | Gewicht |
 |---|---|---|---|
-| rail_front_1 / rail_rear_1 | 1 + 1 | 2 u 41 per stuk | 82 g per stuk |
-| rail_front_2 / rail_rear_2 | 1 + 1 | 2 u 17 per stuk | 73 g per stuk |
-| rail_front_3 / rail_rear_3 | 1 + 1 | 2 u 16 per stuk | 69 g per stuk |
+| rail_front_1 / rail_rear_1 | 1 + 1 | 2 u 40 per stuk | 76 g per stuk |
+| rail_front_2 / rail_rear_2 | 1 + 1 | 2 u 16 per stuk | 67 g per stuk |
+| rail_front_3 / rail_rear_3 | 1 + 1 | 2 u 15 per stuk | 64 g per stuk |
 | sled_left / sled_right | 1 + 1 | 2 u 38 / 2 u 40 | 93 g / 93 g |
 | tie_left / tie_right | 1 + 1 | 1 u 19 per stuk | 46 g per stuk |
 | brace (schoor) | 2 | 2 u 03 samen | 64 g samen |
 | pin (pen) | 4 | 14 min samen | 4 g samen |
-| **Totaal PETG** | | **ca. 25 u** | **ca. 0,79 kg** |
+| **Totaal PETG** | | **ca. 25 u** | **ca. 0,76 kg** |
 | pads_set, TPU 95A (8 pads + 2 strips) | 1 plaat | 36 min | 19 g |
 
 - Alle STL's staan in printoriëntatie. Sleden en dwarsliggers liggen op hun zijkant, zodat de klik-lipjes in het laagvlak buigen (sterk).
@@ -124,13 +124,30 @@ Geslicet in Bambu Studio: H2D, 0,4 mm, 0,20 mm Standard met **3 wanden, 4 boven-
 
 ---
 
+### Vergelijking met de modellen op MakerWorld
+
+Uit het standaard-printprofiel van de makers (10-12-2026):
+
+| Model | Printtijd | Filament |
+|---|---|---|
+| AMS 2 Pro Dual Mount (#1305313) | 2,6–3,3 u | ca. 100 g |
+| AMS 2 Pro Riser Feet (#2727396) | 3,7 u | 160 g |
+| T-pose (#1281134) | 10,1–10,6 u | 417–437 g |
+| **Dit ontwerp** | **ca. 25 u** | **ca. 760 g + 19 g TPU** |
+| H2D Riser Extension (#2244559), zonder basisriser | 22,6 u | 1873 g |
+| Dual AMS Riser & Drawers (#1307678) | 80,3 u | 2917 g |
+| H2D/H2S riser (#1631924) | 82,7 u | 3011 g |
+| H Series Dual AMS 2 Pro Shelf (#1395451) | 82,9 u | 2578 g |
+
+De T-pose is lichter omdat hij symmetrisch is (ca. 126 mm overhang aan elke kant) en geen lange linkse overhang met schoor nodig heeft. 2 wanden i.p.v. 3 op de rails scheelt maar ca. 35 g en geen tijd.
+
 ## 6. Krachtverdeling (berekening: `analyse/krachten.py`, uitvoer in `analyse/resultaat.txt`)
 
 Uitgangspunten:
 - Gevulde AMS = 2,5 kg + 4 × 1,25 kg = **7,5 kg (74 N)**, verdeeld over 2 rails.
 - Een rail is gerekend als balk op 2 steunpunten (de sleden), **zonder** de hulp van de schoor. Dat is aan de veilige kant.
 - Rail 32 × 26 mm, gerekend met de verzwakte doorsnede ter hoogte van de langgaten.
-- Gewicht van de riser uit de slicer: 0,79 kg.
+- Gewicht van de riser uit de slicer: 0,76 kg.
 
 | Geval (per rail) | Reactie slede links | Reactie slede rechts | Max. moment | Max. spanning |
 |---|---|---|---|---|
@@ -145,7 +162,7 @@ Uitgangspunten:
 3. **Zwaluwstaartlassen:** las 1 (x = 60) krijgt 2,4 N·m: ca. 180 N trek in de hals, 0,6 MPa. Las 2 (x = 300) ligt vlak bij een momentnulpunt.
 4. **Kantelen:**
    - Zonder klem kantelt het met twee AMS'en bij ca. 12 kg duw op het uiterste linkeruiteinde.
-   - Daarboven neemt de klem het over. De schuine stijl van de schoor knikt pas bij ca. 2000 N (20 °C) of 880 N (60 °C). Met veiligheidsfactor 2 houdt het geheel ca. **35 kg** duw (koud) en ca. **22 kg** (warm).
+   - Daarboven neemt de klem het over. De schuine stijl van de schoor is gerekend als holle schil (3 wanden, vulling niet meegeteld): hij knikt bij ca. 1170 N (20 °C) of 530 N (60 °C). Met veiligheidsfactor 2 houdt het geheel ca. **26 kg** duw (koud) en ca. **18 kg** (warm).
 5. **Belasting op de printer:** links ≈ 104 N en rechts ≈ 48 N (beide rails samen), over de pads verdeeld. Verwaarloosbaar.
 6. **Verschuiven:** de TPU-pads houden ca. 90 N horizontaal tegen. Zijwaarts houden de rokken en de klem het geheel op zijn plaats.
 

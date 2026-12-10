@@ -6,9 +6,9 @@ xL, xR = -218.0, 542.0
 slots = [(-215.0, 159.0), (165.0, 539.0)]      # AMS-vakken
 sup = [15.0, 477.0]                             # middens sleden
 ams_kg = 2.5 + 4*1.25                           # AMS + 4 volle 1 kg-spoelen (incl. lege spoel)
-# Gewichten uit Bambu Studio (PETG Basic, 3 wanden, 4/4 lagen, 15 % gyroid), zie README
-SLICER_G = {"rail_front_1": 82.04, "rail_front_2": 72.54, "rail_front_3": 69.18,
-            "rail_rear_1": 82.04, "rail_rear_2": 72.54, "rail_rear_3": 69.18,
+# Gewichten uit Bambu Studio (PETG Basic, 4/4 lagen, 15 % gyroid; rails 2 wanden, rest 3), zie README
+SLICER_G = {"rail_front_1": 76.21, "rail_front_2": 66.62, "rail_front_3": 63.86,
+            "rail_rear_1": 76.21, "rail_rear_2": 66.62, "rail_rear_3": 63.86,
             "sled_left": 92.79, "sled_right": 93.33, "tie_left": 46.07, "tie_right": 46.08,
             "braces": 64.22, "pins": 4.29}
 HARDWARE_KG = 0.0                               # volledig geprint: geen bouten of inserts
@@ -109,7 +109,10 @@ lever = Z_RIGHT - Z_LEFT
 ms = riser + [amsL, amsR]
 Mst = sum(k*g*xx for xx, k in ms)
 L_strut = np.hypot(130, 58); cosa = 130/L_strut
-I_strut = 14*12**3/12                             # zwakste richting (uit het vlak)
+# zwakste richting (uit het vlak). Geprint met 3 wanden (1,26 mm) en 15 % vulling:
+# alleen de schil telt -> ca. 60 % van een massieve doorsnede
+t_sh = 3*0.42
+I_strut = (14*12**3 - (14 - 2*t_sh)*(12 - 2*t_sh)**3)/12
 print(f"Klem (2 AMS vol): hefboom {lever:.0f} mm; per schoor de helft van N")
 for P in [100, 150, 200, 300]:
     N = max(0.0, (P*(-xL) - Mst)/lever)
