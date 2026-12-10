@@ -43,6 +43,12 @@ skirt_h   = 12;      // rok die over de zijkant van de printer valt
 skirt_t   = 4;       // dikte rok
 skirt_clr = 1.0;     // speling rok t.o.v. printerzijkant
 pad_t     = 2;       // TPU-pad dikte (pocket diepte)
+// Rechtse slede: Dual Lock i.p.v. TPU (verankert tegen optillen bij duw links).
+// 3M Dual Lock SJ3550/SJ3560, 25 mm breed, gekoppeld ±5,7 mm hoog.
+right_dual_lock = true;
+dl_w      = 25.5;    // pocketbreedte (strip 25 mm + speling)
+dl_depth  = 4.5;     // pocketdiepte: gekoppeld 5,7 mm -> steekt ±1,2 mm uit
+                     // (gelijk aan TPU-pad, zodat de riser vlak blijft)
 tie_w     = 20;      // breedte eind-dwarsligger (x)
 tie_h     = 15;      // hoogte eind-dwarsligger
 
@@ -174,9 +180,13 @@ module sled(left = true) {
             translate([xc, y0 + rail_w/2, rail_z0 - insert_l]) cylinder(d = insert_d, h = insert_l + 1);
         // uitsparing tussen de rails (licht + lucht)
         translate([x0 + 6, yF0 + rail_w + 12, 8]) cube([sled_w - 12 + (left?0:0), (yR1 - rail_w - 12) - (yF0 + rail_w + 12), 100]);
-        // TPU-pad pockets
-        for (y = [sled_y0 + 8, (sled_y0 + sled_y1)/2 - 20, sled_y1 - 48])
-            translate([x0 + 4, y, -1]) cube([sled_w - 8, 40, pad_t + 1]);
+        // pockets onderaan: TPU-pads, of Dual Lock onder de rechtse slede
+        if (!left && right_dual_lock)
+            for (y = [sled_y0 + 8, (sled_y0 + sled_y1)/2 - 20, sled_y1 - 48])
+                translate([xc - dl_w/2, y, -1]) cube([dl_w, 40, dl_depth + 1]);
+        else
+            for (y = [sled_y0 + 8, (sled_y0 + sled_y1)/2 - 20, sled_y1 - 48])
+                translate([x0 + 4, y, -1]) cube([sled_w - 8, 40, pad_t + 1]);
     }
 }
 

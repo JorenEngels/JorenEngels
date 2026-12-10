@@ -1,5 +1,7 @@
 # Overdracht: H2D dubbele AMS 2 Pro riser
 
+> **Status 10-12-2026:** stappen 1–5 afgewerkt (MakerWorld nagekeken, Dual Lock rechts, STL's opnieuw, geslicet, berekening bijgewerkt). Zie README. Open: de modellen zelf downloaden en nameten (vraagt inloggen op MakerWorld) en de riser echt printen en passen.
+
 **Voor:** een Claude-sessie die op de Mac draait, met Chrome en Bambu Studio
 **Repo:** `jorenengels/jorenengels`, branch `claude/epic-ramanujan-2q3quv`, map `h2d-ams-riser/`
 

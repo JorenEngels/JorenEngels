@@ -6,7 +6,13 @@ xL, xR = -218.0, 542.0
 slots = [(-215.0, 159.0), (165.0, 539.0)]      # AMS-vakken
 sup = [15.0, 477.0]                             # middens sleden
 ams_kg = 2.5 + 4*1.25                           # AMS + 4 volle 1 kg-spoelen (incl. lege spoel)
-rail_self = 0.30                                # kg per rail (~285 cm3 * 30% infill+wanden)
+# Gewichten uit Bambu Studio (ASA, 5 wanden, 5/5 lagen, 25 % gyroid), zie README
+SLICER_G = {"rail_front_1": 128.87, "rail_front_2": 114.33, "rail_front_3": 114.25,
+            "rail_rear_1": 128.87, "rail_rear_2": 114.33, "rail_rear_3": 114.26,
+            "sled_left": 147.43, "sled_right": 146.09, "tie_left": 43.63, "tie_right": 43.63}
+HARDWARE_KG = 0.10                              # M5-bouten, moeren, inserts (schatting)
+rail_self = (SLICER_G["rail_front_1"] + SLICER_G["rail_front_2"] + SLICER_G["rail_front_3"])/1000  # kg per rail
+riser_kg = sum(SLICER_G.values())/1000 + HARDWARE_KG
 x = np.linspace(xL, xR, 3041)
 
 def analyse(loads, label):
@@ -76,15 +82,34 @@ mid = (x > sup[0]) & (x < sup[1])
 zc = x[mid][np.where(np.diff(np.sign(M[mid])))[0]]
 print(f"\nMomentnulpunten tussen steunen: {zc.round(0)}")
 
-# kantelen totaalsysteem
-tot = [(-215+187, ams_kg), (165+187, ams_kg)]
-print("\nZwaartepunt AMS'en (x, 0=linkerkant printer):")
-for name, sel in [("beide", tot), ("alleen links", tot[:1]), ("alleen rechts", tot[1:])]:
-    m = sum(k for _, k in sel) + 2*rail_self*2 + 1.2  # + riser ~2.4 kg
-    xc = (sum(xx*k for xx, k in sel) + (2*rail_self*2 + 1.2)*((xL+xR)/2)) / m
-    print(f"  {name:14s}: x_cg = {xc:6.0f} mm  (steun 15..477)  -> {'STABIEL' if 15 < xc < 477 else 'KANTELT'}")
+# kantelen totaalsysteem (rond de buitenrand van de linkse slede-voet, x = 0)
+# massa's als (x_mm, kg); riseronderdelen op hun eigen zwaartepunt
+riser = [((xL + xR)/2, 2*rail_self),                                   # 2 rails
+         (sup[0], SLICER_G["sled_left"]/1000), (sup[1], SLICER_G["sled_right"]/1000),
+         (xL + 10, SLICER_G["tie_left"]/1000), (xR - 10, SLICER_G["tie_right"]/1000),
+         ((xL + xR)/2, HARDWARE_KG)]
+amsL, amsR = ((slots[0][0] + slots[0][1])/2, ams_kg), ((slots[1][0] + slots[1][1])/2, ams_kg)
+tip_edge = 0.0                                   # buitenkant linkse slede = linkerzijkant printer
+print(f"\nRiser volgens slicer: {riser_kg:.2f} kg (incl. {HARDWARE_KG:.2f} kg bouten/inserts), rail {rail_self*1000:.0f} g/stuk")
+print("Kantelen rond de linkerrand van de printer (x = 0):")
+for name, sel in [("beide", [amsL, amsR]), ("alleen links", [amsL]), ("alleen rechts", [amsR])]:
+    ms = riser + sel
+    m = sum(k for _, k in ms); xc = sum(xx*k for xx, k in ms)/m
+    # herstellend moment rond x=0 (N·mm) en kracht op linkeruiteinde die nodig is om te kantelen
+    Mst = sum(k*g*(xx - tip_edge) for xx, k in ms)
+    Fkip = Mst/(tip_edge - xL) if Mst > 0 else 0.0
+    print(f"  {name:14s}: x_cg = {xc:6.0f} mm  -> {'STABIEL' if xc > tip_edge + 30 else 'OP DE KANTELRAND' if xc > tip_edge else 'KANTELT'}"
+          + (f", kantelt bij {Fkip:5.0f} N (≈{Fkip/g:4.1f} kg) duw op x={xL:.0f}" if Mst > 0 else ""))
+
+# extra houvast van Dual Lock onder de rechtse slede (3 strips 25×40 mm)
+DL_AREA = 3*25*40                                  # mm²
+for sigma in [0.05, 0.10]:                          # N/mm² — voorzichtige aannames, niet gemeten
+    Fdl = DL_AREA*sigma
+    ms = riser + [amsL, amsR]
+    Mst = sum(k*g*xx for xx, k in ms) + Fdl*sup[1]
+    print(f"  + Dual Lock rechts ({sigma:.2f} N/mm² -> {Fdl:.0f} N): kantelt pas bij {Mst/(-xL):5.0f} N (≈{Mst/(-xL)/g:4.1f} kg) op x={xL:.0f}")
 
 # wrijving / verschuiven
-N = 2*ams_kg*g + 2.4*g
+N = 2*ams_kg*g + riser_kg*g
 print(f"\nNormaalkracht op printer: {N:.0f} N. TPU μ≈0.6 -> {0.6*N:.0f} N horizontaal nodig om te schuiven (rok houdt zijwaarts sowieso tegen).")
 # AMS 2 Pro max droogtemp. ~65°C; PETG Tg ~80, PLA ~60
