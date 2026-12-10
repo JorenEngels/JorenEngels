@@ -1,0 +1,121 @@
+# H2D dubbele AMS 2 Pro riser: asymmetrisch, rechts max. 50 mm
+
+![Overzicht](img/overzicht.png)
+
+Een parametrische riser die twee **AMS 2 Pro**-units naast elkaar op een **Bambu Lab H2D** zet.
+De rechter unit steekt **maximaal 50 mm** buiten de rechterzijkant van de printer uit (vanwege het schuine dak).
+Alles wat te breed is, schuift naar links.
+
+| Maat | Waarde |
+|---|---|
+| Uitsteek rechts (incl. borglipje) | **50 mm** |
+| Uitsteek links | 218 mm |
+| Totale breedte | 760 mm (printer 492 mm) |
+| Extra hoogte tussen printer en AMS | 55 mm (25 mm lucht boven de glasplaat) |
+| Totale hoogte, deksels dicht | ca. 907 mm (+ hoogte van de tafel) |
+| AMS-voorkant | 25 mm achter de voorkant van de printer, zodat er achteraan ca. 210 mm vrij blijft voor PTFE-buizen en buffers |
+
+![Vooraanzicht](img/vooraanzicht.png)
+*Vooraanzicht. De rode lijn ligt 50 mm rechts van de printer.*
+
+---
+
+## 1. Onderzoek: bestaande ontwerpen vergeleken
+
+| Ontwerp (MakerWorld) | Concept | Sterk | Zwak voor jouw situatie |
+|---|---|---|---|
+| **H2D/H2S riser** (#1631924) + zij-extensie | Riser met verlengplaat aan één kant, tot 180 mm | De maker raadt de extensie alleen **links** aan, omdat de toevoeropeningen links zitten | Symmetrisch basisdeel: rechts blijft ca. 72 mm uitsteken. Dat is te veel. |
+| **T-pose – slim dual AMS riser** (#1281134) | Slanke T-vormige poten op de printer | Beperkt de luchtstroom niet, dus het droogcircuit van de AMS 2 Pro blijft werken. De maker waarschuwt: **geen PLA**, gebruik materiaal dat pas boven 65 °C zacht wordt | Symmetrische overhang |
+| **AMS 2 Pro Dual Mount for H2D** (#1305313) | Zijbeugels die klemmen, TPU-voetjes | TPU beschermt de glasplaat en geeft grip. Ventilatie-uitsparing onder de AMS | Klemt met een persfit, zonder bouten |
+| **Amayra riser + H2D Riser Extension** (#2244559) | Modulair: zij-extensies en middenplatforms met deuvels, hoekstukken houden de AMS op zijn plaats | Modulair, CAD wordt meegeleverd | Veel onderdelen, gemaakt voor een AMS HT in het midden |
+| **H Series Dual AMS 2 Pro Shelf** (#1395451) / **H2 Dual AMS Riser & Drawers** (#1307678) | Plank, eventueel met lades | Ventilatiekanalen voor het drogen, opbergruimte | Groot en symmetrisch |
+| **AMS 2 Pro Riser Feet** (#2727396) | Losse pootjes, ca. 40 mm hoog | Je kijkt nog door de glasplaat in de printkamer | Lost de overhang niet op |
+| Forumbouw met draadstangen | Stangen door de riser | Stijf. De bouwer rekent met ca. 4 kg per kant | Vraagt metalen onderdelen |
+
+**Wat ik daaruit heb overgenomen:**
+1. **Asymmetrische overhang, naar links.** Twee AMS'en naast elkaar zijn 744 mm breed, de printer is 492 mm. Er moet dus 252 mm ergens heen. Rechts mag maximaal 50, dus gaat de rest (± 210 mm) naar links. Dat sluit aan bij de bestaande "extensie alleen links"-aanpak.
+2. **Open frame**, net als bij de T-pose: alleen een rail voor en achter, verder niets onder de AMS. Zo blijft de luchtstroom vrij voor het drogen.
+3. **TPU-pads** op de voeten, voor grip en om lak en glas te beschermen.
+4. **Hoeklipjes** in plaats van een volle bak, zoals bij de Amayra-extensie. De achterkant blijft vrij voor de toevoerbuizen.
+5. **Gebouten verbindingen** in plaats van persfit. De linkerkant draagt een uitkragende last, en lijm of klemmen kunnen op 50–65 °C gaan kruipen.
+6. **Materiaal: ASA, ABS of PETG(-CF), geen PLA.**
+
+**Bekeken en afgewezen alternatieven:**
+- **AMS'en 90° gedraaid** (samen maar 560 mm breed). De uitgangen aan de achterkant van de AMS komen dan zijwaarts te zitten. De buizen van de rechter unit lopen dan rechts naar buiten en overschrijden je 5 cm. Het deksel scharniert dan ook aan de buitenkant, en dat is net onder het schuine dak.
+- **Eén voor, één achter** (geen zijoverhang). De buizen van de voorste unit lopen dan tegen de achterste unit, en de achterste unit is boven op de printer bijna niet bereikbaar.
+
+> Opmerking: MakerWorld en het Bambu-forum waren vanuit mijn omgeving niet rechtstreeks te openen. De vergelijking hierboven steunt op de beschrijvingen in zoekresultaten. Afmetingen van de printer (492 × 514 × 626 mm) en van de AMS 2 Pro (372 × 280 × 226 mm, 2,5 kg) komen uit Bambu's specificaties.
+
+---
+
+## 2. Het ontwerp
+
+![Frame zonder AMS](img/frame.png)
+
+- **2 sleden (oranje)** staan op de linker- en rechterbovenrand van de printer, op het frame en niet op het glas. Een **rok** van 12 mm valt over de zijkant van de printer, zodat het geheel niet zijwaarts kan schuiven. Onder elke slede zitten 3 TPU-pads.
+- **2 rails (rood), voor en achter.** Elke rail bestaat uit 3 delen (max. 298 mm, past op het H2D-bed). De delen zijn verbonden met een **overlappende las in de breedte**, met 2× M5 per las. Elk deel houdt zo zijn volle hoogte van 30 mm, wat goed is tegen doorbuigen.
+- **2 eind-dwarsliggers (geel)** houden de rails aan beide uiteinden haaks en op afstand.
+- **Hoeklipjes van 10 mm** per AMS en een tussenschot van 6 mm houden de units op hun plaats, met 1 mm speling rondom.
+
+**Sterkte (grove berekening).** Een gevulde AMS weegt ca. 7,5 kg. Het linkerdeel dat buiten de printer hangt, geeft ca. 2 N·m buigmoment per rail. Dat is ongeveer 1 MPa spanning in de rail: ruim binnen wat ASA of PETG aankan, ook warm. Het gezamenlijke zwaartepunt van beide AMS'en ligt ca. 165 mm rechts van de linkerrand van de printer, dus stabiel.
+
+### ⚠️ Belangrijk zolang er maar één AMS is
+
+Zet je **eerste AMS in het RECHTER vak.** Een AMS alleen in het linker vak heeft zijn zwaartepunt ca. 25 mm *buiten* de printer, en dan kan het geheel kantelen. Pas als de tweede unit er is, komt die links.
+
+---
+
+## 3. Eerst meten
+
+Controleer deze maten op je eigen printer voor je print. Pas ze zo nodig aan bovenaan in `h2d_dual_ams_riser.scad`:
+
+| Parameter | Standaard | Controleren |
+|---|---|---|
+| `sled_w` | 30 | Is de bovenrand naast de glasplaat minstens ~25 mm breed en vlak? Anders `sled_w` aanpassen. |
+| `skirt_h`, `skirt_clr` | 12 / 1 | Zit er een afronding of uitsparing aan de bovenkant van de zijpanelen? |
+| `max_right` | 50 | Jouw grens. Verklein hem als je wat marge wilt (bv. 45). |
+| `ams_y0` | 25 | Hoe ver de AMS van de voorkant staat. |
+| `sled_h` / `notch_d` | 40 / 15 | Ruimte boven het glas. Verhoog `sled_h` als je de glasplaat eruit wilt kunnen schuiven. |
+
+Na elke wijziging geeft OpenSCAD in de console de nieuwe overhang links en rechts en de totale hoogte.
+
+Meet ook de **hoogte onder het schuine dak boven de rechter AMS**. Het deksel van de AMS 2 Pro scharniert achteraan en klapt omhoog. Volgens gebruikers op het forum is het geheel met open deksel ca. 985–1010 mm hoog, vanaf de onderkant van de printer.
+
+---
+
+## 4. Printen
+
+| Onderdeel | Aantal | STL |
+|---|---|---|
+| Rail voor, deel 1/2/3 | 1 + 1 + 1 | `stl/rail_front_*.stl` |
+| Rail achter, deel 1/2/3 | 1 + 1 + 1 | `stl/rail_rear_*.stl` |
+| Slede links / rechts | 1 + 1 | `stl/sled_left.stl`, `stl/sled_right.stl` (liggen al op de zijkant) |
+| Dwarsligger links / rechts | 1 + 1 | `stl/tie_*.stl` |
+| Pad (**TPU**) | 6 | `stl/pad.stl` |
+
+Alle STL's staan al in printoriëntatie en vragen geen supports.
+- **Materiaal:** ASA, ABS, PETG of PETG-CF. **Geen PLA**: het droogcircuit van de AMS en de warme printkamer kunnen boven 60 °C gaan.
+- 4–5 wanden, 5 boven- en onderlagen, 25–30 % gyroid.
+- Laagdikte 0,2 mm, nozzle 0,4 of 0,6 mm.
+
+## 5. Bevestigingsmateriaal
+
+| Wat | Aantal | Waar |
+|---|---|---|
+| M5 heat-set insert (Ø 6,4 × 12) | 8 | 4 in de sleden, 4 in de dwarsliggers |
+| M5 × 35 cilinderkop (DIN 912) | 8 | rail → slede en rail → dwarsligger (verzonken van boven) |
+| M5 × 40 + M5-moer | 8 + 8 | 4 lassen × 2 bouten |
+
+## 6. Montage
+
+1. Smelt de inserts in de sleden en de dwarsliggers. Kleef de TPU-pads in de pockets onder de sleden.
+2. Bout de 3 raildelen aan elkaar (moeren in de zeskante uitsparingen) voor de **voorste** en de **achterste** rail.
+3. Zet beide sleden op de printer, met de rokken over de zijkanten.
+4. Leg de rails in de inkepingen en bout ze vast aan de sleden. Bevestig daarna de dwarsliggers aan beide uiteinden.
+5. Zet de AMS'en in de vakken: **eerst rechts**. Leid de PTFE-buizen langs achteren naar de H2D.
+
+## Bestanden
+
+- `h2d_dual_ams_riser.scad`: het parametrische bronmodel (OpenSCAD). Zet `part = "assembly"` voor het overzicht.
+- `stl/`: printklare onderdelen.
+- `img/`: renders.
