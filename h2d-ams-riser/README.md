@@ -114,8 +114,36 @@ Alle STL's staan al in printoriëntatie en vragen geen supports.
 4. Leg de rails in de inkepingen en bout ze vast aan de sleden. Bevestig daarna de dwarsliggers aan beide uiteinden.
 5. Zet de AMS'en in de vakken: **eerst rechts**. Leid de PTFE-buizen langs achteren naar de H2D.
 
+---
+
+## 7. Krachtverdeling (berekening: `analyse/krachten.py`, uitvoer in `analyse/resultaat.txt`)
+
+Uitgangspunten:
+- Gevulde AMS = 2,5 kg + 4 × 1,25 kg = **7,5 kg (74 N)**, verdeeld over 2 rails.
+- Een rail is gerekend als balk op 2 steunpunten: de sleden op x = 15 en x = 477 mm.
+- Rail 40 × 30 mm, gerekend met de verzwakte doorsnede ter hoogte van de langgaten.
+
+| Geval (per rail) | Reactie slede links | Reactie slede rechts | Max. moment | Max. spanning |
+|---|---|---|---|---|
+| 2 AMS vol | 52 N | 24 N | 3,9 N·m (boven linker slede) | 0,7 MPa |
+| Alleen rechts | 12 N | 28 N | 1,8 N·m | 0,3 MPa |
+| **Alleen links** | 42 N | **−2,5 N → kantelt** | 3,9 N·m | 0,7 MPa |
+| **2 AMS + 100 N (≈10 kg) duwen op het linkeruiteinde** | 127 N | **−1 N → kantelt** | 15,5 N·m | 2,8 MPa |
+
+**Conclusies:**
+1. **Sterkte is geen probleem.** De hoogste spanning is 2,8 MPa. Gedrukt PETG of ASA haalt ook tussen de lagen nog ≥ 20 MPa, dus de veiligheidsfactor is meer dan 7.
+2. **Doorbuiging linkeruiteinde met 2 volle AMS'en:** 0,6 mm (PETG, 20 °C), 1,4 mm (PETG, 60 °C) en 0,8 mm (ASA, 60 °C). Daarom kies ik **ASA**: dat blijft stijver als het warm wordt van het drogen.
+3. **Lassen:** het moment in las 1 (x = 60) is 2,4 N·m. Dat geeft ±120 N per bout, en het plastic rond het boutgat (stuikdruk) krijgt ±1 MPa. In orde. Las 2 (x = 300) ligt dicht bij een momentnulpunt (x ≈ 350): bijna geen belasting.
+4. **Kantelen is het echte risico, niet breken.**
+   - Met één AMS links ligt het zwaartepunt praktisch op de kantelrand.
+   - Met twee AMS'en kantelt het geheel als je met ±10–13 kg op het uiterste linkeruiteinde drukt, bijvoorbeeld als je erop leunt bij het wisselen van een spoel.
+   - **Aanbeveling: vervang de 3 TPU-pads onder de RECHTER slede door 3M Dual Lock (of sterke klittenband).** Dan kan de rechterkant niet meer opgetild worden. Dual Lock is los te klikken en laat geen schade achter.
+5. **Belasting op de printer:** links ≈ 104 N en rechts ≈ 49 N (beide rails samen). Over de pads is dat < 0,05 MPa. Verwaarloosbaar voor het bovenframe.
+6. **Verschuiven:** de TPU-pads houden ca. 100 N horizontaal tegen. Zijwaarts houden de rokken het geheel sowieso op zijn plaats.
+
 ## Bestanden
 
 - `h2d_dual_ams_riser.scad`: het parametrische bronmodel (OpenSCAD). Zet `part = "assembly"` voor het overzicht.
 - `stl/`: printklare onderdelen.
 - `img/`: renders.
+- `analyse/`: krachtberekening (Python) en resultaten.
