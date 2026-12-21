@@ -1,0 +1,13 @@
+name: security
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]   # één run per PR, niet per push (CI: lokaal eerst)
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 1'   # wekelijks (maandag); zonder dit slaat de Meedenker alarm bij een stille repo
+permissions:
+  contents: read
+jobs:
+  scan:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    uses: JorenEngels/security-baseline/.github/workflows/scan.yml@master
